@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗號詳解 | SIGN 排球暗號圖鑑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <div class="nav-bar">
+      <a href="page1.html" class="pixel-btn" id="back-to-cat-btn">◀ 返回手勢列表</a>
+      <a href="index.html" class="pixel-btn">⌂ 回首頁</a>
+    </div>
+
+    <div class="detail-container">
+      <div class="detail-header">
+        <span class="detail-category-tag" id="det-cat-tag">分類標籤</span>
+        <div class="detail-title">
+          <span id="det-name">暗號名稱</span>
+          <span class="detail-alias" id="det-alias">俗稱</span>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div>
+          <div class="info-block">
+            <h3>▶ 手勢比法</h3>
+            <div class="gesture-callout" id="det-gesture">手勢說明</div>
+          </div>
+
+          <div class="info-block">
+            <h3>▶ 戰術與攻擊特性</h3>
+            <p class="detail-desc" id="det-desc">詳細說明文字</p>
+          </div>
+        </div>
+
+        <div class="detail-visuals">
+          <div class="visual-card">
+            <div class="visual-slot" id="det-gesture-img">
+              <span style="font-size: 2rem; margin-bottom: 0.5rem;">🖐️</span>
+              <span>放入手勢示意圖</span>
+            </div>
+            <div class="visual-caption">手勢示意圖</div>
+          </div>
+
+          <div class="visual-card">
+            <div class="visual-slot" id="det-court-img">
+              <span style="font-size: 2rem; margin-bottom: 0.5rem;">🏐</span>
+              <span>放入舉球位置圖</span>
+            </div>
+            <div class="visual-caption">球舉到位置示意圖</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const signDatabase = {
+      'first-tempo': {
+        title: '前排第一時間攻擊（快攻）',
+        color: '#1d4ed8',
+        items: [
+          {
+            id: 'a-quick',
+            name: 'A式快攻',
+            alias: '俗稱：A、A快',
+            emoji: '🤏',
+            gestureImg: 'A快.png',
+            courtImg: 'A快1.png',
+            gesture: '整體手呈現握拳，但大拇指與食指呈現捏起來的動作。',
+            desc: '最常見、最基本的第一時間攻擊。基本點在於沒有橫向的空間位移，有最快的出手時間及球位移短的特色。'
+          },
+          {
+            id: 'b-quick',
+            name: 'B式快攻',
+            alias: '俗稱：B、B快、P、P嘶',
+            emoji: '🫳',
+            gestureImg: 'B快.png',
+            courtImg: 'B快1.png',
+            gesture: '手掌打開面向下面，平平的向前揮動。',
+            desc: '經典和常見的第一時間攻擊，有橫向約兩公尺的空間位移，利用長距離的擊球點調開攔網的戰術性攻擊，有空間差但也是第一時間快攻。'
+          },
+          {
+            id: 'c-quick',
+            name: 'C式快攻',
+            alias: '俗稱：C、C快',
+            emoji: '🫴',
+            gestureImg: 'C快.png',
+            courtImg: 'C快1.png',
+            gesture: '手掌面向自己，用大拇指與食指比出一個缺口朝上的 C。',
+            desc: '很有變化性的第一時間攻擊，在舉球員背後進行快攻突襲，可以在網上增添不同位置的攻擊變化，與 A快一樣只是位置在舉球員背後，是兼具戰略性和突襲性的快攻，會讓對方措手不及。'
+          },
+          {
+            id: 'a-slide',
+            name: 'A式離身快攻',
+            alias: '俗稱：離身A、A離',
+            emoji: '👍',
+            gestureImg: 'A離.png',
+            courtImg: 'A離1.png',
+            gesture: '手掌面向自己、手指朝下，比出橫向的讚。',
+            desc: 'A快的離身版本，利用起跳後的身體橫向位移，增加攻擊出手空間以及角度（A快但稍微離舉球員遠一點點）。'
+          },
+          {
+            id: 'c-slide',
+            name: 'C式離身快攻',
+            alias: '俗稱：離身C、C離',
+            emoji: '🤏',
+            gestureImg: 'C離.png',
+            courtImg: 'C離1.png',
+            gesture: '手掌面向自己，用大拇指與食指比出一個缺口朝自己的 C。',
+            desc: '較少見的第一時間快攻，C快的離身版，類似 A離的背後離身快攻，在球場上球員會以單腳的方式助跑攻擊，讓攻擊手有更大的空間可以去發揮他們的攻擊（C快但稍微離舉球員遠一點點）。'
+          }
+        ]
+      },
+      'front-second': {
+        title: '前排第二時間攻擊（長攻、時間差）',
+        color: '#ea580c',
+        items: [
+          {
+            id: 'no-1',
+            name: '一號長攻',
+            alias: '俗稱：長的',
+            emoji: '☝️',
+            gestureImg: '1.png',
+            courtImg: '11.png',
+            gesture: '比一',
+            desc: '非常常見的 4號位長距離攻擊，利用到球場最左邊的擊球位置，讓對方的集中攔網戰術產生空隙。球舉至標誌竿左右的位置擊球。'
+          },
+          {
+            id: 'no-2',
+            name: '二號半長攻擊',
+            alias: '俗稱：半長、B後、P後',
+            emoji: '✌️',
+            gestureImg: '2.png',
+            courtImg: '22.png',
+            gesture: '比二',
+            desc: '戰略性地改變攻擊手擊球點的位置，在比賽中突然出現，能讓攻擊手能夠發揮空間、角度的突襲效果。'
+          },
+          {
+            id: 'no-3',
+            name: '三號時間差攻擊',
+            alias: '俗稱：時間差、前2',
+            emoji: '🤟',
+            gestureImg: '3.png',
+            courtImg: '33.png',
+            gesture: '比三（⚠️ 注意：很多人習慣叫這個 2號）',
+            desc: '最常見的基本第二時間攻擊，也是在場上最容易與第一時間搭配，配合戰術性攻擊策略的攻擊點。'
+          },
+          {
+            id: 'no-4',
+            name: '四號背後時間差攻擊',
+            alias: '俗稱：後2、背2',
+            emoji: '🖖',
+            gestureImg: '4.png',
+            courtImg: '44.png',
+            gesture: '比四',
+            desc: '離舉球員較近的背後第二時間攻擊，可以和五號攻擊做切換，是非常具有戰略突襲性的攻擊。（其實是在舉球員背後的三號）'
+          },
+          {
+            id: 'no-5',
+            name: '五號背後長攻',
+            alias: '俗稱：背長、back、巴庫',
+            emoji: '🖐️',
+            gestureImg: '5.png',
+            courtImg: '55.png',
+            gesture: '比五',
+            desc: '背後的第二時間長距離攻擊，常與一號攻擊做戰術性搭配，以兩邊遠距離攻擊點拉開對方攔網手。'
+          }
+        ]
+      },
+      'back-second': {
+        title: '後排第二時間攻擊',
+        color: '#d9667e',
+        items: [
+          {
+            id: 'back-1',
+            name: '老大',
+            alias: '5號位後排攻擊',
+            emoji: '👍',
+            gestureImg: '老大.png',
+            courtImg: '老大1.png',
+            gesture: '手掌面向自己，比讚。',
+            desc: '5號位的後排攻擊，舉球位置相當於前排的一號長攻，因與前排長攻重疊，在球場上較少見。'
+          },
+          {
+            id: 'back-2',
+            name: '老二',
+            alias: '3號位後排攻擊',
+            emoji: '🖕',
+            gestureImg: '老二.png',
+            courtImg: '老二1.png',
+            gesture: '手掌面向自己，比中指。',
+            desc: '3號位的後排攻擊，舉球位置相當於前排三號中間攻擊，常會跟前排快攻搭配空間差戰術。'
+          },
+          {
+            id: 'back-3',
+            name: '老三',
+            alias: '1號位後排攻擊',
+            emoji: '🤙',
+            gestureImg: '老三.png',
+            courtImg: '老三1.png',
+            gesture: '（可依球隊習慣補充手勢）',
+            desc: '1號位的後排攻擊，舉球位置相當於前排的五號背後長攻，讓位於舉球員背後的球員保有攻擊點。'
+          }
+        ]
+      }
+    };
+
+    // 讀取網址上的 ?cat= 與 &id= 參數
+    const params = new URLSearchParams(window.location.search);
+    const catKey = params.get('cat') || 'first-tempo';
+    const itemId = params.get('id');
+
+    const catData = signDatabase[catKey] || signDatabase['first-tempo'];
+    const item = catData.items.find(i => i.id === itemId) || catData.items[0];
+
+    // 設定「返回手勢列表」按鈕連回對應分類的 page1.html
+    document.getElementById('back-to-cat-btn').href = `page1.html?cat=${catKey}`;
+
+    const catTag = document.getElementById('det-cat-tag');
+    catTag.textContent = catData.title;
+    catTag.style.backgroundColor = catData.color;
+
+    document.getElementById('det-name').textContent = item.name;
+    document.getElementById('det-alias').textContent = item.alias;
+    document.getElementById('det-gesture').textContent = item.gesture;
+    document.getElementById('det-desc').textContent = item.desc;
+
+    document.getElementById('det-gesture-img').innerHTML = item.gestureImg
+      ? `<img src="${item.gestureImg}" alt="${item.name}手勢示意圖">`
+      : `<span style="font-size: 2.5rem; margin-bottom: 0.5rem;">${item.emoji}</span><span>[ ${item.name}手勢示意圖 ]</span>`;
+
+    document.getElementById('det-court-img').innerHTML = item.courtImg
+      ? `<img src="${item.courtImg}" alt="${item.name}舉球位置圖">`
+      : `<span style="font-size: 2.5rem; margin-bottom: 0.5rem;">🏐</span><span>[ ${item.name}舉球位置圖 ]</span>`;
+  </script>
+
+</body>
+</html>

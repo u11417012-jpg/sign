@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手勢總覽 | SIGN 排球暗號圖鑑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=DotGothic16&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <main class="container">
+    <div class="nav-bar">
+      <a href="index.html" class="pixel-btn">◀ 回到首頁選球</a>
+    </div>
+
+    <div class="page-header">
+      <h2 id="cat-title">分類標題</h2>
+      <div class="concept-banner" id="cat-banner"></div>
+    </div>
+
+    <div class="gesture-grid" id="gesture-grid"></div>
+  </main>
+
+  <script>
+    const signDatabase = {
+      'first-tempo': {
+        title: '前排第一時間攻擊（快攻）',
+        color: '#1d4ed8',
+        conceptHTML: `
+          <p><strong>▶ 節奏核心「與球同進退」：</strong>跟舉球員的球同時出發（球離開舉球員手的同時，攻擊手也從地面起跳），一起進到網邊、人與球在空中 match 到。</p>
+          <p style="margin-top: 0.6rem; font-size: 0.95rem; color: #334155;">
+            ※ <strong>「離」的概念：</strong>離身的快攻（如 A離、C離），就是球舉得比原本更外面一點，用橫向離身脫離對手攔網面，讓攻擊空間與角度變得更大。
+          </p>
+        `,
+        items: [
+          { id: 'a-quick', name: 'A式快攻', alias: '俗稱：A、A快', emoji: '🤏', gestureImg: 'A快.png' },
+          { id: 'b-quick', name: 'B式快攻', alias: '俗稱：B、B快、P、P嘶', emoji: '🫳', gestureImg: 'B快.png' },
+          { id: 'c-quick', name: 'C式快攻', alias: '俗稱：C、C快', emoji: '🫴', gestureImg: 'C快.png' },
+          { id: 'a-slide', name: 'A式離身快攻', alias: '俗稱：離身A、A離', emoji: '👍', gestureImg: 'A離.png' },
+          { id: 'c-slide', name: 'C式離身快攻', alias: '俗稱：離身C、C離', emoji: '🤏', gestureImg: 'C離.png' }
+        ]
+      },
+      'front-second': {
+        title: '前排第二時間攻擊（長攻、時間差）',
+        color: '#ea580c',
+        conceptHTML: `
+          <p><strong>▶ 節奏核心「見球再出發」：</strong>當球碰到舉球員已離手，攻擊手才出發去追球，球飛到最高點的時候起跳，在空中擊球。命名由左到右為 1 ～ 5 號。</p>
+        `,
+        items: [
+          { id: 'no-1', name: '一號長攻', alias: '俗稱：長的', emoji: '☝️', gestureImg: '1.png' },
+          { id: 'no-2', name: '二號半長攻擊', alias: '俗稱：半長、B後、P後', emoji: '✌️', gestureImg: '2.png' },
+          { id: 'no-3', name: '三號時間差攻擊', alias: '俗稱：時間差、前2', emoji: '🤟', gestureImg: '3.png' },
+          { id: 'no-4', name: '四號背後時間差攻擊', alias: '俗稱：後2、背2', emoji: '🖖', gestureImg: '4.png' },
+          { id: 'no-5', name: '五號背後長攻', alias: '俗稱：背長、back、巴庫', emoji: '🖐️', gestureImg: '5.png' }
+        ]
+      },
+      'back-second': {
+        title: '後排第二時間攻擊',
+        color: '#d9667e',
+        conceptHTML: `
+          <p><strong>▶ 後排立體進攻：</strong>後排球員於三米線後起跳的攻擊戰術，與前排攻擊手搭配形成前後層次，有效牽制對手攔網判斷。</p>
+        `,
+        items: [
+          { id: 'back-1', name: '老大', alias: '5號位後排攻擊', emoji: '👍', gestureImg: '老大.png' },
+          { id: 'back-2', name: '老二', alias: '3號位後排攻擊', emoji: '🖕', gestureImg: '老二.png' },
+          { id: 'back-3', name: '老三', alias: '1號位後排攻擊', emoji: '🤙', gestureImg: '老三.png' }
+        ]
+      }
+    };
+
+    // 讀取網址上的 ?cat= 參數（預設為 first-tempo）
+    const params = new URLSearchParams(window.location.search);
+    const catKey = params.get('cat') || 'first-tempo';
+    const data = signDatabase[catKey] || signDatabase['first-tempo'];
+
+    const titleEl = document.getElementById('cat-title');
+    titleEl.textContent = data.title;
+    titleEl.style.color = data.color;
+    document.getElementById('cat-banner').innerHTML = data.conceptHTML;
+
+    const gridEl = document.getElementById('gesture-grid');
+    data.items.forEach(item => {
+      const card = document.createElement('a');
+      card.className = 'gesture-thumb-card';
+      // 點擊後跳轉到 page2.html 並帶上分類與暗號 ID
+      card.href = `page2.html?cat=${catKey}&id=${item.id}`;
+
+      const thumbContent = item.gestureImg
+        ? `<img src="${item.gestureImg}" alt="${item.name}手勢圖">`
+        : `<span class="emoji-icon">${item.emoji}</span><span>[ ${item.name}手勢圖 ]</span>`;
+
+      card.innerHTML = `
+        <div class="thumb-img-box">${thumbContent}</div>
+        <div class="thumb-title">${item.name}</div>
+        <div class="thumb-alias">${item.alias}</div>
+      `;
+      gridEl.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

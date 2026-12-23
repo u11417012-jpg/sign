@@ -1,0 +1,516 @@
+:root {
+  --bg-court: #f4e4c1;
+  --grid-line: rgba(180, 140, 90, 0.18);
+  --pixel-black: #18181b;
+  --card-bg: #ffffff;
+  --accent-yellow: #facc15;
+  --ball-1-color: #1d4ed8;
+  --ball-2-color: #ea580c;
+  --ball-3-color: #e17088;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'DotGothic16', sans-serif;
+  background-color: var(--bg-court);
+  background-image: 
+    linear-gradient(to right, var(--grid-line) 2px, transparent 2px),
+    linear-gradient(to bottom, var(--grid-line) 2px, transparent 2px);
+  background-size: 32px 32px;
+  color: var(--pixel-black);
+  line-height: 1.7;
+  letter-spacing: 0.04em;
+}
+
+.font-ops {
+  font-family: 'Black Ops One', cursive, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 2.5rem 1.5rem 4rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  animation: pixelPop 0.25s steps(4);
+}
+
+@keyframes pixelPop {
+  0% { opacity: 0; transform: translateY(8px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+/* ================= 通用像素按鈕 ================= */
+.pixel-btn {
+  font-family: 'DotGothic16', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 4px solid var(--pixel-black);
+  box-shadow: 4px 4px 0px var(--pixel-black);
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  font-weight: bold;
+  color: var(--pixel-black);
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+
+.pixel-btn:hover {
+  background: var(--accent-yellow);
+}
+
+.pixel-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px var(--pixel-black);
+}
+
+/* ================= 首頁樣式 (index.html) ================= */
+.hero {
+  text-align: center;
+  padding-top: 1.5rem;
+  margin-bottom: 3.5rem;
+}
+
+.arcade-badge {
+  display: inline-block;
+  background: var(--pixel-black);
+  color: var(--accent-yellow);
+  padding: 0.25rem 1rem;
+  font-size: 0.9rem;
+  margin-bottom: 0.8rem;
+}
+
+.hero-title {
+  font-family: 'Black Ops One', cursive, sans-serif;
+  font-size: clamp(5rem, 14vw, 9rem);
+  line-height: 0.95;
+  color: #ffffff;
+  text-shadow: 
+    4px 4px 0px var(--pixel-black),
+    -4px -4px 0px var(--pixel-black),
+    4px -4px 0px var(--pixel-black),
+    -4px 4px 0px var(--pixel-black),
+    10px 10px 0px var(--ball-2-color);
+  margin-bottom: 0.8rem;
+}
+
+.hero-sub {
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: bold;
+  color: var(--pixel-black);
+  margin-bottom: 2rem;
+}
+
+.rpg-dialog {
+  max-width: 720px;
+  margin: 0 auto;
+  background: #1e293b;
+  color: #f8fafc;
+  border: 4px solid var(--pixel-black);
+  box-shadow: inset 0 0 0 4px #ffffff, 8px 8px 0px var(--pixel-black);
+  padding: 1.6rem 2rem;
+  text-align: left;
+}
+
+.rpg-dialog .speaker {
+  color: var(--accent-yellow);
+  font-size: 1.05rem;
+  margin-bottom: 0.5rem;
+  display: block;
+}
+
+.rpg-dialog .dict-quote {
+  color: #94a3b8;
+  font-size: 0.92rem;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 2px dashed #475569;
+}
+
+.pixel-marquee-bar {
+  background-color: var(--pixel-black);
+  color: var(--accent-yellow);
+  border-top: 4px solid var(--pixel-black);
+  border-bottom: 4px solid var(--pixel-black);
+  padding: 0.5rem 0;
+  font-size: 1rem;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+  margin: 2rem 0;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.pixel-marquee-bar marquee {
+  display: block;
+  line-height: 1.4;
+}
+
+.select-prompt {
+  text-align: center;
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  animation: blink 1.2s steps(2) infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.balls-container {
+  display: flex;
+  justify-content: center;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.ball-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  width: 270px;
+  padding: 1.5rem 1.2rem;
+  background: #ffffff;
+  border: 4px solid var(--pixel-black);
+  box-shadow: 6px 6px 0px var(--pixel-black);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+}
+
+.ball-item:hover {
+  transform: translate(-3px, -6px);
+  box-shadow: 9px 12px 0px var(--pixel-black);
+}
+
+.ball-item:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+.pixel-ball-img {
+  width: 155px;
+  height: 155px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transition: transform 0.15s steps(2);
+}
+
+.ball-item:hover .pixel-ball-img {
+  animation: bouncePixel 0.45s steps(2) infinite alternate;
+}
+
+@keyframes bouncePixel {
+  from { transform: translateY(0) scale(1.03); }
+  to { transform: translateY(-10px) scale(1.03); }
+}
+
+.ball-stage-tag {
+  font-family: 'Black Ops One', cursive, sans-serif;
+  font-size: 0.85rem;
+  background: var(--pixel-black);
+  color: #ffffff;
+  padding: 0.2rem 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.ball-label {
+  font-size: 1.25rem;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+
+.ball-desc {
+  font-size: 0.9rem;
+  color: #475569;
+  text-align: center;
+}
+
+/* 參考影片區塊 */
+.videos-section {
+  margin-top: 5rem;
+  padding-top: 3rem;
+  border-top: 4px dashed var(--pixel-black);
+}
+
+.videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.video-card {
+  background: #ffffff;
+  border: 4px solid var(--pixel-black);
+  box-shadow: 6px 6px 0px var(--pixel-black);
+  padding: 0.8rem;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--pixel-black);
+  border: 3px solid var(--pixel-black);
+}
+
+.video-wrapper iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.video-label {
+  text-align: center;
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: 0.8rem;
+  background: var(--pixel-black);
+  color: var(--accent-yellow);
+  padding: 0.25rem 0.5rem;
+}
+
+/* ================= 第二層：手勢列表頁 (page1.html) ================= */
+.nav-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.page-header {
+  margin-bottom: 2.5rem;
+}
+
+.page-header h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 0px #ffffff;
+}
+
+.concept-banner {
+  background: #ffffff;
+  padding: 1.3rem 1.6rem;
+  border: 4px solid var(--pixel-black);
+  box-shadow: 6px 6px 0px var(--pixel-black);
+}
+
+.gesture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.8rem;
+}
+
+.gesture-thumb-card {
+  background: #ffffff;
+  padding: 1.2rem;
+  border: 4px solid var(--pixel-black);
+  box-shadow: 6px 6px 0px var(--pixel-black);
+  cursor: pointer;
+  transition: transform 0.1s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  text-decoration: none;
+  color: inherit;
+}
+
+.gesture-thumb-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px var(--pixel-black);
+  background: #fefce8;
+}
+
+.gesture-thumb-card:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px var(--pixel-black);
+}
+
+.thumb-img-box {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #f1f5f9;
+  border: 3px dashed #64748b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.thumb-img-box .emoji-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.thumb-title {
+  font-size: 1.25rem;
+  font-weight: bold;
+  margin-bottom: 0.3rem;
+}
+
+.thumb-alias {
+  font-size: 0.85rem;
+  background: var(--pixel-black);
+  color: #ffffff;
+  padding: 0.15rem 0.6rem;
+}
+
+/* ================= 第三層：單一暗號詳細頁 (page2.html) ================= */
+.detail-container {
+  background: #ffffff;
+  padding: 2.2rem;
+  border: 4px solid var(--pixel-black);
+  box-shadow: 8px 8px 0px var(--pixel-black);
+}
+
+.detail-header {
+  border-bottom: 4px solid var(--pixel-black);
+  padding-bottom: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.detail-category-tag {
+  display: inline-block;
+  font-size: 0.9rem;
+  padding: 0.2rem 0.8rem;
+  margin-bottom: 0.6rem;
+  color: #ffffff;
+  border: 2px solid var(--pixel-black);
+}
+
+.detail-title {
+  font-size: 2.1rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.detail-alias {
+  font-size: 1rem;
+  background: var(--accent-yellow);
+  color: var(--pixel-black);
+  border: 3px solid var(--pixel-black);
+  padding: 0.2rem 0.8rem;
+}
+
+.detail-body {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 768px) {
+  .detail-body {
+    grid-template-columns: 1fr;
+  }
+  .detail-container {
+    padding: 1.4rem;
+  }
+}
+
+.info-block {
+  margin-bottom: 1.8rem;
+}
+
+.info-block h3 {
+  font-size: 1.1rem;
+  background: var(--pixel-black);
+  color: #ffffff;
+  display: inline-block;
+  padding: 0.2rem 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.gesture-callout {
+  background: #fef9c3;
+  border: 3px solid var(--pixel-black);
+  padding: 1rem 1.2rem;
+  font-size: 1.05rem;
+}
+
+.detail-desc {
+  font-size: 1.08rem;
+  line-height: 1.85;
+}
+
+.detail-visuals {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+@media (max-width: 480px) {
+  .detail-visuals {
+    grid-template-columns: 1fr;
+  }
+}
+
+.visual-card {
+  background: #f8fafc;
+  padding: 0.8rem;
+  border: 3px solid var(--pixel-black);
+  box-shadow: 4px 4px 0px var(--pixel-black);
+}
+
+.visual-slot {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 3px dashed #64748b;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #475569;
+  font-size: 0.9rem;
+  text-align: center;
+  padding: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.visual-caption {
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: bold;
+  margin-top: 0.6rem;
+  background: var(--pixel-black);
+  color: #ffffff;
+  padding: 0.2rem;
+}
+
+/* 強制讓圖片貼合邊框大小 */
+.thumb-img-box img,
+.visual-slot img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: cover;
+  display: block;
+  image-rendering: pixelated;
+}
